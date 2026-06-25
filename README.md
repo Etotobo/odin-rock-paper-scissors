@@ -35,7 +35,7 @@ FOR round from 1 to 5
         INCREMENT the computer score variable
 END FOR
 DISPLAY "Game over !" 
-DISPLAY human score wins out of 5 round
+DISPLAY human score wins out of 5 rounds
 IF human score is greater than 2 
     DISPLAY "Congratulation!"
 ELSE
