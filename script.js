@@ -16,8 +16,7 @@ function getComputerChoice(){
 
 // This function takes the user choice and returns it as a lowercase string
 function getHumanChoice(roundNumber){
-    let humanChoice = prompt(`Round #${roundNumber} Please enter your choice: 'rock' 'paper' or 'scissors'?`);
-    return String(humanChoice).toLowerCase(); 
+    return prompt(`Round #${roundNumber} Please enter your choice: 'rock' 'paper' or 'scissors'?`);
 }
 
 /* This function takes the human and computer player choices as arguments, 
@@ -43,7 +42,8 @@ function playGame(){
     for(let i = 1; i <= 5; i++){
         humanChoice = getHumanChoice(i); // Get the human player choice
         computerChoice = getComputerChoice(); // Get the computer player choice
-        playRound(humanChoice,computerChoice); // Play a round
+        if (!humanChoice) break;
+        playRound(String(humanChoice).toLowerCase(),computerChoice); // Play a round
     }
     // Declares a winner after 5 rounds
     console.log("---- Game over ! ----");
