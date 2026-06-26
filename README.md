@@ -40,7 +40,4 @@ IF human score is greater than 2
     DISPLAY "Congratulation!"
 ELSE
     DISPLAY "Bad luck!"
-
-
-
-
+    
