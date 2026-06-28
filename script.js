@@ -39,12 +39,12 @@ function playRound(humanChoice,computerChoice){
 /* This function calls playRound to play 5 rounds, 
 keeps track of the scores and declares a winner at the end. */
 function playGame(){
-    for(let i = 1; i <= 5; i++){
-        humanChoice = getHumanChoice(i); // Get the human player choice
+    let roundNumber = 1;
+        humanChoice = getHumanChoice(roundNumber); // Get the human player choice
         computerChoice = getComputerChoice(); // Get the computer player choice
         if (!humanChoice) break;
         playRound(String(humanChoice).toLowerCase(),computerChoice); // Play a round
-    }
+        roundNumber++;
     // Declares a winner after 5 rounds
     console.log("---- Game over ! ----");
     console.log(`${humanScore} wins out of 5 rounds`);
@@ -52,3 +52,5 @@ function playGame(){
 }
 
 playGame();
+
+
