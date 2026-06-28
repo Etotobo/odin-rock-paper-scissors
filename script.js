@@ -1,5 +1,6 @@
 let computerScore = 0; 
 let humanScore = 0; 
+let draw = 0; 
 
 const body = document.querySelector("body");
 body.style.textAlign = "center";
@@ -51,19 +52,32 @@ and logs a winner announcement. */
 function playRound(humanChoice,computerChoice){
     if(humanChoice === computerChoice){
         displayResult("Match draw same choice!", "black");
+        draw++
     } else if((humanChoice === "rock" && computerChoice === "scissors") ||
     (humanChoice === "paper" && computerChoice === "rock" )||
     (humanChoice === "scissors" && computerChoice === "paper")){
         displayResult(`Congratulation! You won. ${humanChoice} beat ${computerChoice}`, "green");
-        humanScore += 1;
+        humanScore++;
     } else {
         displayResult(`You lose! ${computerChoice} beat ${humanChoice}`, "red");
-        computerScore +=1;
+        computerScore++;
     }
 }
 
+// Logic to play the game and announce the winner at the end
 buttons.addEventListener("click", function (e) {
     if(e.target.tagName === "BUTTON"){
         playRound(e.target.textContent.toLowerCase(), getComputerChoice());
+        if(computerScore === 5 || humanScore === 5) {
+            results.style.fontWeight = "bold";
+            if(computerScore > humanScore){
+                displayResult(`You loose ! Only ${humanScore} wins of ${humanScore + computerScore + draw}`, "red");
+            }else{
+                displayResult(`Congratulation ! ${humanScore} wins of ${humanScore + computerScore + draw}`, "green");
+            }            
+            body.removeChild(title);
+            body.removeChild(buttons);
+        }
     } 
 });
+
