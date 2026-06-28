@@ -1,22 +1,16 @@
-let computerScore = 0; // Create the computer score variable and initialize  his value to 0
-let humanScore = 0; // Create the human score variable and initialize  his value to 0
+let computerScore = 0; 
+let humanScore = 0; 
 
-// This function randomly returns “rock”, “paper” or “scissors”
+// This function randomly returns “rock”, “paper” or “scissors” as the computer choice
 function getComputerChoice(){ 
-    let choiceNumber = Math.floor(Math.random() * 3); // Get a random number between 0 and 2
-    let computerChoice ="rock"; // Set the computer choice value to 'rock' for number 0
+    let choiceNumber = Math.floor(Math.random() * 3); 
+    let computerChoice ="rock"; 
     if(choiceNumber === 1){
-        computerChoice = "paper";   // Set the computer choice value to 'paper' for number 1 
+        computerChoice = "paper";    
     }else if(choiceNumber === 2){
-        computerChoice = "scissors";  // Set the computer choice value to 'scissors' for number 2
+        computerChoice = "scissors";  
     }
-
-    return computerChoice; // Return the computer choice 'rock', 'paper' or 'scissors'
-}
-
-// This function takes the user choice and returns it as a lowercase string
-function getHumanChoice(roundNumber){
-    return prompt(`Round #${roundNumber} Please enter your choice: 'rock' 'paper' or 'scissors'?`);
+    return computerChoice; 
 }
 
 /* This function takes the human and computer player choices as arguments, 
@@ -36,21 +30,31 @@ function playRound(humanChoice,computerChoice){
     }
 }
 
-/* This function calls playRound to play 5 rounds, 
-keeps track of the scores and declares a winner at the end. */
-function playGame(){
-    let roundNumber = 1;
-        humanChoice = getHumanChoice(roundNumber); // Get the human player choice
-        computerChoice = getComputerChoice(); // Get the computer player choice
-        if (!humanChoice) break;
-        playRound(String(humanChoice).toLowerCase(),computerChoice); // Play a round
-        roundNumber++;
-    // Declares a winner after 5 rounds
-    console.log("---- Game over ! ----");
-    console.log(`${humanScore} wins out of 5 rounds`);
-    console.log(humanScore > 2 ? "Congratulation!" : "Bad luck!"); 
-}
+const body = document.querySelector("body");
+body.style.textAlign = "center";
 
-playGame();
+const title = document.createElement("h1");
+title.textContent ="Rock, Paper or Scissors ?";
 
+const container = document.createElement("div");
 
+const btnRock = document.createElement("button");
+btnRock.textContent ="Rock";
+
+const btnPaper = document.createElement("button");
+btnPaper.textContent ="Paper";
+
+const btnScissors = document.createElement("button");
+btnScissors.textContent ="Scissors";
+
+body.appendChild(title);
+body.appendChild(container);
+container.appendChild(btnRock);
+container.appendChild(btnPaper);
+container.appendChild(btnScissors);
+
+container.addEventListener("click", function (e) {
+    if(e.target.tagName === "BUTTON"){
+        playRound(e.target.textContent.toLowerCase(), getComputerChoice());
+    } 
+});
